@@ -1,0 +1,1082 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070d27">
+<title>BIOPRIME | Fireworks Edition</title>
+
+<style>
+*{box-sizing:border-box}
+
+:root{
+ --gold:#ffdc91;
+ --pink:#ffb9d0;
+ --white:#fff8ee;
+ --panel:rgba(9,17,45,.87);
+}
+
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ color:var(--white);
+ min-height:100vh;
+ background:
+ radial-gradient(ellipse at 50% 10%,#202d61 0%,transparent 48%),
+ radial-gradient(ellipse at 10% 80%,#321c54 0%,transparent 40%),
+ linear-gradient(180deg,#05091e,#101637 55%,#080d25);
+ overflow-x:hidden;
+}
+
+/* BẦU TRỜI SAO */
+
+#stars{
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ z-index:0;
+ background-image:
+ radial-gradient(2px 2px at 20% 30%,#fff 50%,transparent 100%),
+ radial-gradient(1px 1px at 70% 20%,#fff 50%,transparent 100%),
+ radial-gradient(2px 2px at 45% 65%,#fff 50%,transparent 100%),
+ radial-gradient(1px 1px at 85% 75%,#fff 50%,transparent 100%),
+ radial-gradient(1px 1px at 10% 85%,#fff 50%,transparent 100%),
+ radial-gradient(2px 2px at 60% 45%,#fff 50%,transparent 100%);
+ background-size:250px 250px;
+ animation:twinkle 5s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle{
+ from{opacity:.35}
+ to{opacity:1}
+}
+
+/* PHÁO HOA */
+
+#fireworks{
+ position:fixed;
+ inset:0;
+ overflow:hidden;
+ pointer-events:none;
+ z-index:1;
+}
+
+.firework{
+ position:absolute;
+ width:5px;
+ height:5px;
+ border-radius:50%;
+ animation:launch 3.8s ease-in-out infinite;
+}
+
+.firework::before{
+ content:"";
+ position:absolute;
+ inset:-48px;
+ border-radius:50%;
+ background:
+ repeating-conic-gradient(
+  from 0deg,
+  var(--fire-color) 0deg 1.5deg,
+  transparent 2deg 15deg
+ );
+ -webkit-mask:radial-gradient(circle,transparent 0 13%,#000 17% 55%,transparent 65%);
+ mask:radial-gradient(circle,transparent 0 13%,#000 17% 55%,transparent 65%);
+ animation:burst 2.8s ease-out infinite;
+ filter:drop-shadow(0 0 5px var(--fire-color));
+}
+
+.firework::after{
+ content:"";
+ position:absolute;
+ inset:-42px;
+ border-radius:50%;
+ background:radial-gradient(circle,var(--fire-color) 0 2px,transparent 3px);
+ box-shadow:0 0 12px var(--fire-color);
+ opacity:.8;
+}
+
+@keyframes burst{
+ 0%{transform:scale(.05) rotate(0deg);opacity:0}
+ 15%{opacity:1}
+ 75%{opacity:.9}
+ 100%{transform:scale(1.4) rotate(35deg);opacity:0}
+}
+
+@keyframes launch{
+ 0%,100%{opacity:0}
+ 10%{opacity:1}
+ 70%{opacity:1}
+ 85%{opacity:0}
+}
+
+.firework:nth-child(1){
+ left:15%;top:23%;
+ --fire-color:#ffd56c;
+ animation-delay:0s;
+}
+.firework:nth-child(2){
+ left:78%;top:20%;
+ --fire-color:#ff719c;
+ animation-delay:1.2s;
+}
+.firework:nth-child(3){
+ left:48%;top:38%;
+ --fire-color:#7edcff;
+ animation-delay:2.1s;
+}
+.firework:nth-child(4){
+ left:88%;top:55%;
+ --fire-color:#c59aff;
+ animation-delay:.7s;
+}
+.firework:nth-child(5){
+ left:28%;top:65%;
+ --fire-color:#ffb46c;
+ animation-delay:1.7s;
+}
+.firework:nth-child(6){
+ left:65%;top:75%;
+ --fire-color:#ff83c3;
+ animation-delay:2.6s;
+}
+
+/* HOA ĐÀO LI TI */
+
+#petals{
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ overflow:hidden;
+ z-index:15;
+}
+
+.petal{
+ position:absolute;
+ top:-15px;
+ width:4px;
+ height:6px;
+ background:#ffb6cc;
+ border-radius:80% 15% 80% 20%;
+ box-shadow:0 0 5px #ff9dbb;
+ opacity:.8;
+ animation:fall linear infinite;
+}
+
+@keyframes fall{
+ 0%{
+  transform:translate3d(0,-20px,0) rotate(0deg);
+  opacity:0;
+ }
+ 10%{opacity:.85}
+ 50%{
+  transform:translate3d(35px,50vh,0) rotate(180deg);
+ }
+ 100%{
+  transform:translate3d(-30px,110vh,0) rotate(450deg);
+  opacity:0;
+ }
+}
+
+/* HEADER */
+
+header{
+ text-align:center;
+ padding:30px 12px 15px;
+ position:relative;
+ z-index:2;
+}
+
+.logo{
+ font-size:14px;
+ letter-spacing:6px;
+ color:var(--gold);
+ font-weight:bold;
+ text-shadow:0 0 15px #ffd477;
+}
+
+header h1{
+ color:var(--gold);
+ font-family:Georgia,serif;
+ font-size:clamp(34px,7vw,52px);
+ margin:15px 0 8px;
+ text-shadow:0 0 20px #ffc75d;
+ letter-spacing:4px;
+}
+
+header p{
+ color:#ffe5ed;
+ font-size:14px;
+}
+
+.decoration{
+ color:var(--gold);
+ font-size:23px;
+ letter-spacing:9px;
+ margin:15px 0;
+}
+
+/* CONTAINER */
+
+.container{
+ width:min(900px,92%);
+ margin:20px auto 60px;
+ position:relative;
+ z-index:3;
+}
+
+.panel{
+ background:var(--panel);
+ backdrop-filter:blur(13px);
+ -webkit-backdrop-filter:blur(13px);
+ border:1px solid #f5ce7c88;
+ border-radius:22px;
+ padding:clamp(18px,4vw,30px);
+ box-shadow:0 12px 45px #0008;
+}
+
+.section-title{
+ color:var(--gold);
+ text-align:center;
+ font-family:Georgia,serif;
+ font-size:25px;
+ margin:0 0 10px;
+}
+
+.subtitle{
+ text-align:center;
+ color:#f3d5df;
+ font-size:13px;
+ line-height:1.8;
+}
+
+/* BÀI HỌC */
+
+.lesson-grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:18px;
+ margin-top:28px;
+}
+
+.lesson{
+ border:1px solid #e9c477;
+ border-radius:18px;
+ background:linear-gradient(145deg,#342653ee,#111a42ee);
+ padding:27px 12px;
+ text-align:center;
+ cursor:pointer;
+ transition:.3s;
+}
+
+.lesson:hover{
+ transform:translateY(-6px);
+ box-shadow:0 8px 30px #ffb54b55;
+ border-color:#ffe4a4;
+}
+
+.lesson .number{
+ font-size:38px;
+ font-weight:bold;
+ color:var(--gold);
+}
+
+.lesson h3{
+ margin:12px 0 8px;
+ color:#fff0c9;
+}
+
+.lesson p{
+ font-size:12px;
+ color:#ffe1e9;
+ line-height:1.6;
+ min-height:35px;
+}
+
+/* BUTTON */
+
+.btn{
+ border:1px solid #ffe0a0;
+ border-radius:30px;
+ background:linear-gradient(135deg,#ffdc91,#eaa83d);
+ color:#54101a;
+ font-weight:bold;
+ padding:13px 25px;
+ cursor:pointer;
+ font-size:14px;
+ transition:.2s;
+}
+
+.btn:hover{
+ transform:scale(1.04);
+ filter:brightness(1.1);
+}
+
+.btn-secondary{
+ background:transparent;
+ color:var(--gold);
+ border:1px solid var(--gold);
+}
+
+.center{
+ text-align:center;
+ margin-top:25px;
+}
+
+.hidden{display:none!important}
+
+/* TRANG LÀM BÀI */
+
+.topbar{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ margin-bottom:20px;
+ flex-wrap:wrap;
+}
+
+.topbar button{padding:9px 16px}
+
+.progress-wrap{
+ height:7px;
+ background:#ffffff22;
+ border-radius:20px;
+ overflow:hidden;
+ margin:15px 0 22px;
+}
+
+.progress{
+ height:100%;
+ width:0;
+ background:var(--gold);
+ transition:.3s;
+}
+
+.info{
+ display:flex;
+ justify-content:space-between;
+ color:#ffdfaa;
+ font-size:12px;
+ gap:8px;
+}
+
+.question{
+ background:#ffffff0b;
+ border:1px solid #e9c47744;
+ border-radius:14px;
+ padding:17px;
+ margin:15px 0;
+}
+
+.question h3{
+ font-size:15px;
+ line-height:1.6;
+ color:#ffe0a0;
+ margin:0 0 13px;
+}
+
+.option{
+ display:flex;
+ gap:10px;
+ align-items:flex-start;
+ padding:11px 10px;
+ margin:7px 0;
+ border:1px solid #ffffff20;
+ border-radius:10px;
+ cursor:pointer;
+ font-size:14px;
+ line-height:1.5;
+ transition:.2s;
+}
+
+.option:hover{background:#ffffff15}
+
+.option input{
+ accent-color:#ffd477;
+ margin-top:3px;
+ flex-shrink:0;
+}
+
+.tf-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:9px;
+ margin-top:10px;
+}
+
+.tf-item{
+ background:#ffffff0a;
+ padding:12px;
+ border-radius:10px;
+ border:1px solid #ffffff22;
+}
+
+.tf-item p{
+ font-size:13px;
+ line-height:1.5;
+ margin:0 0 10px;
+}
+
+.tf-item label{
+ font-size:12px;
+ margin-right:13px;
+ display:inline-flex;
+ gap:5px;
+ align-items:center;
+}
+
+.tf-item input{accent-color:#ffd477}
+
+/* KẾT QUẢ */
+
+.result{text-align:center}
+
+.score{
+ font-size:65px;
+ font-weight:bold;
+ color:var(--gold);
+ margin:15px 0;
+ text-shadow:0 0 25px #ffb52a66;
+}
+
+.result-box{
+ background:#ffffff0c;
+ border:1px solid #e9c47755;
+ padding:15px;
+ border-radius:13px;
+ margin:12px 0;
+ text-align:left;
+}
+
+.result-box h3{
+ color:var(--gold);
+ font-size:15px;
+}
+
+.result-box p{
+ font-size:13px;
+ line-height:1.7;
+}
+
+footer{
+ text-align:center;
+ color:#e9c3d3;
+ font-size:11px;
+ padding:20px;
+ position:relative;
+ z-index:3;
+}
+
+@media(max-width:550px){
+ .lesson-grid{grid-template-columns:1fr}
+ .tf-grid{grid-template-columns:1fr}
+ .score{font-size:53px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+
+<div id="fireworks">
+ <span class="firework"></span>
+ <span class="firework"></span>
+ <span class="firework"></span>
+ <span class="firework"></span>
+ <span class="firework"></span>
+ <span class="firework"></span>
+</div>
+
+<div id="petals"></div>
+
+<header>
+ <div class="logo">✦ BIOPRIME ✦</div>
+ <h1>BIOPRIME</h1>
+ <p>HỆ THỐNG ÔN TẬP SINH HỌC 11</p>
+ <div class="decoration">✧ ❀ ✧ ❀ ✧</div>
+ <p>Chúc Mừng Năm Mới • Xuân An Khang</p>
+</header>
+
+<main class="container">
+
+<!-- TRANG CHỦ -->
+
+<section id="home" class="panel">
+
+ <h2 class="section-title">KHO TÀNG KIẾN THỨC</h2>
+
+ <p class="subtitle">
+ Chào mừng bạn đến với BIOPRIME.<br>
+ Hãy chọn bài học và bắt đầu thử sức nhé!
+ </p>
+
+ <div class="lesson-grid">
+
+  <div class="lesson" onclick="openLesson(8)">
+   <div class="number">08</div>
+   <h3>BÀI 8</h3>
+   <p>Dinh dưỡng và tiêu hóa ở động vật</p>
+   <button class="btn">VÀO LÀM BÀI</button>
+  </div>
+
+  <div class="lesson" onclick="openLesson(9)">
+   <div class="number">09</div>
+   <h3>BÀI 9</h3>
+   <p>Hô hấp ở động vật</p>
+   <button class="btn">VÀO LÀM BÀI</button>
+  </div>
+
+ </div>
+
+ <div class="center">
+  <p style="color:#ffdfaa;font-size:13px">
+   10 câu trắc nghiệm • 4 câu đúng/sai
+  </p>
+  <p style="color:#ffdfaa;font-size:13px">
+   THANG ĐIỂM 10
+  </p>
+ </div>
+
+</section>
+
+<!-- TRANG LÀM BÀI -->
+
+<section id="exam" class="panel hidden">
+
+ <div class="topbar">
+  <button class="btn btn-secondary" onclick="goHome()">← Trang chủ</button>
+  <span id="examTitle" style="color:var(--gold);font-weight:bold"></span>
+ </div>
+
+ <div class="info">
+  <span>TRẮC NGHIỆM: 10 CÂU</span>
+  <span>ĐÚNG / SAI: 4 CÂU</span>
+ </div>
+
+ <div class="progress-wrap">
+  <div class="progress" id="progress"></div>
+ </div>
+
+ <div id="questions"></div>
+
+ <div class="center">
+  <button class="btn" onclick="submitExam()">
+   NỘP BÀI VÀ XEM ĐIỂM
+  </button>
+  <p style="font-size:12px;color:#edc9b6">
+   Kiểm tra đáp án trước khi nộp bài.
+  </p>
+ </div>
+
+</section>
+
+<!-- TRANG KẾT QUẢ -->
+
+<section id="result" class="panel hidden">
+
+ <div class="result">
+
+  <div style="font-size:45px">🏮🌸🏮</div>
+
+  <h2 class="section-title">KẾT QUẢ BÀI LÀM</h2>
+
+  <p id="resultLesson" class="subtitle"></p>
+
+  <div class="score" id="score">0.00</div>
+
+  <p style="color:var(--gold)">ĐIỂM TRÊN THANG 10</p>
+
+  <p id="comment"></p>
+
+ </div>
+
+ <div class="result-box">
+  <h3>📊 THỐNG KÊ</h3>
+  <p id="statistics"></p>
+ </div>
+
+ <div class="result-box">
+  <h3>📝 CHI TIẾT ĐÁP ÁN</h3>
+  <div id="review"></div>
+ </div>
+
+ <div class="center">
+  <button class="btn" onclick="retry()">LÀM LẠI BÀI</button>
+  <button class="btn btn-secondary" onclick="goHome()">VỀ TRANG CHỦ</button>
+ </div>
+
+</section>
+
+</main>
+
+<footer>
+ © BIOPRIME • FIREWORKS EDITION • SINH HỌC 11
+</footer>
+
+<script>
+
+/* =========================
+   TẠO HOA ĐÀO LI TI
+========================= */
+
+const petalBox=document.getElementById("petals");
+
+for(let i=0;i<45;i++){
+ const p=document.createElement("span");
+ p.className="petal";
+ p.style.left=Math.random()*100+"%";
+ p.style.animationDuration=(7+Math.random()*10)+"s";
+ p.style.animationDelay=(-Math.random()*15)+"s";
+
+ const size=2+Math.random()*4;
+ p.style.width=size+"px";
+ p.style.height=(size*1.3)+"px";
+
+ petalBox.appendChild(p);
+}
+
+/* =========================
+   NGÂN HÀNG CÂU HỎI
+========================= */
+
+const bank={
+
+8:{
+ title:"BÀI 8 – DINH DƯỠNG VÀ TIÊU HÓA Ở ĐỘNG VẬT",
+
+ mc:[
+
+ ["Dinh dưỡng ở động vật bao gồm quá trình nào?",
+ ["Lấy thức ăn, tiêu hóa, hấp thụ và đồng hóa","Chỉ lấy thức ăn từ môi trường","Chỉ hấp thụ nước và muối khoáng","Chỉ phân giải chất hữu cơ"],0],
+
+ ["Tiêu hóa là quá trình nào?",
+ ["Tổng hợp chất hữu cơ","Biến đổi thức ăn thành các chất đơn giản có thể hấp thụ","Vận chuyển oxygen","Thải khí carbon dioxide"],1],
+
+ ["Động vật chưa có cơ quan tiêu hóa thường tiêu hóa thức ăn bằng cách nào?",
+ ["Tiêu hóa ngoại bào","Tiêu hóa trong túi tiêu hóa","Tiêu hóa nội bào","Không tiêu hóa"],2],
+
+ ["Ở động vật có túi tiêu hóa, thức ăn được tiêu hóa như thế nào?",
+ ["Chỉ tiêu hóa nội bào","Chỉ tiêu hóa ngoại bào","Không có enzyme tiêu hóa","Kết hợp tiêu hóa ngoại bào và nội bào"],3],
+
+ ["Ưu điểm của ống tiêu hóa so với túi tiêu hóa là gì?",
+ ["Thức ăn đi theo một chiều và các bộ phận chuyên hóa","Thức ăn đi vào và ra cùng một lỗ","Không cần enzyme","Không hấp thụ chất dinh dưỡng"],0],
+
+ ["Ở người, quá trình tiêu hóa tinh bột bắt đầu chủ yếu ở đâu?",
+ ["Dạ dày","Khoang miệng","Ruột già","Thực quản"],1],
+
+ ["Enzyme pepsin trong dạ dày có vai trò chính là gì?",
+ ["Phân giải lipid","Phân giải tinh bột","Phân giải protein","Phân giải cellulose"],2],
+
+ ["Bộ phận nào là nơi hấp thụ phần lớn chất dinh dưỡng ở người?",
+ ["Ruột già","Thực quản","Dạ dày","Ruột non"],3],
+
+ ["Lông ruột và vi nhung mao có vai trò gì?",
+ ["Tăng diện tích bề mặt hấp thụ","Làm giảm hấp thụ","Tạo oxygen","Ngăn cản tiêu hóa"],0],
+
+ ["Động vật nhai lại có đặc điểm nào?",
+ ["Không có vi sinh vật cộng sinh","Dạ dày có nhiều ngăn, hỗ trợ tiêu hóa cellulose","Chỉ ăn thức ăn động vật","Không có quá trình lên men"],1]
+
+ ],
+
+ tf:[
+
+ ["Đặc điểm chung của quá trình dinh dưỡng",[
+ ["Dinh dưỡng cung cấp nguyên liệu và năng lượng cho cơ thể.",true],
+ ["Mọi động vật đều có cơ quan tiêu hóa giống nhau.",false],
+ ["Tiêu hóa có thể gồm biến đổi cơ học và hóa học.",true],
+ ["Chất dinh dưỡng sau hấp thụ không tham gia chuyển hóa.",false]
+ ]],
+
+ ["Các hình thức tiêu hóa",[
+ ["Trùng giày tiêu hóa thức ăn trong không bào tiêu hóa.",true],
+ ["Thủy tức có túi tiêu hóa chỉ với một lỗ thông.",true],
+ ["Ống tiêu hóa có hai đầu thông với môi trường.",true],
+ ["Tiêu hóa nội bào chỉ diễn ra ở động vật có ống tiêu hóa.",false]
+ ]],
+
+ ["Tiêu hóa ở người",[
+ ["Nước bọt có enzyme amylase tham gia tiêu hóa tinh bột.",true],
+ ["Dạ dày là nơi hấp thụ phần lớn chất dinh dưỡng.",false],
+ ["Mật giúp nhũ tương hóa lipid.",true],
+ ["Ruột non có nhiều nếp gấp, lông ruột và vi nhung mao.",true]
+ ]],
+
+ ["Dinh dưỡng ở động vật",[
+ ["Động vật ăn thực vật thường cần thích nghi với việc tiêu hóa cellulose.",true],
+ ["Vi sinh vật cộng sinh có thể hỗ trợ động vật nhai lại tiêu hóa cellulose.",true],
+ ["Ruột già là nơi hấp thụ phần lớn amino acid.",false],
+ ["Hấp thụ là quá trình đưa chất dinh dưỡng qua thành ống tiêu hóa vào cơ thể.",true]
+ ]]
+
+ ]
+},
+
+9:{
+ title:"BÀI 9 – HÔ HẤP Ở ĐỘNG VẬT",
+
+ mc:[
+
+ ["Hô hấp ở động vật có vai trò chủ yếu là gì?",
+ ["Lấy oxygen và thải carbon dioxide","Tạo ra thức ăn","Hấp thụ chất dinh dưỡng","Tạo enzyme tiêu hóa"],0],
+
+ ["Trao đổi khí là quá trình nào?",
+ ["Vận chuyển thức ăn","Trao đổi O₂ và CO₂ giữa cơ thể với môi trường","Phân giải protein","Hấp thụ nước"],1],
+
+ ["Động vật đơn bào trao đổi khí chủ yếu qua đâu?",
+ ["Phổi","Mang","Bề mặt tế bào","Hệ thống ống khí"],2],
+
+ ["Cơ quan hô hấp chủ yếu của cá là gì?",
+ ["Phổi","Da","Hệ thống ống khí","Mang"],3],
+
+ ["Mang cá trao đổi khí hiệu quả nhờ đặc điểm nào?",
+ ["Diện tích bề mặt lớn và nhiều mao mạch","Bề mặt khô","Không tiếp xúc với nước","Thành mang dày"],0],
+
+ ["Cơ quan hô hấp của côn trùng là gì?",
+ ["Phổi","Hệ thống ống khí","Mang","Da"],1],
+
+ ["Đặc điểm nổi bật của hệ thống ống khí ở côn trùng là gì?",
+ ["Oxygen chỉ được vận chuyển bằng máu","Không có lỗ thở","Không khí đến trực tiếp các tế bào qua ống khí","Trao đổi khí bằng mang"],2],
+
+ ["Ở động vật có vú, cơ quan trao đổi khí là gì?",
+ ["Da","Mang","Khí quản","Phổi"],3],
+
+ ["Đơn vị trao đổi khí chủ yếu trong phổi người là gì?",
+ ["Phế nang","Thanh quản","Khí quản","Phế quản chính"],0],
+
+ ["Trao đổi khí ở phế nang và mao mạch diễn ra chủ yếu theo cơ chế nào?",
+ ["Vận chuyển chủ động","Khuếch tán theo chênh lệch phân áp","Thẩm thấu","Co bóp cơ"],1]
+
+ ],
+
+ tf:[
+
+ ["Khái quát về hô hấp",[
+ ["Hô hấp giúp cơ thể lấy O₂ từ môi trường.",true],
+ ["Hô hấp ở động vật chỉ có tác dụng cung cấp thức ăn.",false],
+ ["CO₂ là sản phẩm cần được thải ra ngoài trong hô hấp.",true],
+ ["Trao đổi khí có thể diễn ra qua bề mặt cơ thể.",true]
+ ]],
+
+ ["Các hình thức hô hấp",[
+ ["Giun đất có thể trao đổi khí qua da.",true],
+ ["Cá trao đổi khí chủ yếu bằng phổi.",false],
+ ["Côn trùng có hệ thống ống khí.",true],
+ ["Động vật có vú trao đổi khí chủ yếu qua phế nang.",true]
+ ]],
+
+ ["Hô hấp ở động vật",[
+ ["Bề mặt trao đổi khí hiệu quả thường có diện tích lớn.",true],
+ ["Bề mặt trao đổi khí cần được giữ ẩm ở nhiều loài.",true],
+ ["Thành bề mặt trao đổi khí càng dày thì khuếch tán càng nhanh.",false],
+ ["Mạng lưới mao mạch góp phần vận chuyển khí.",true]
+ ]],
+
+ ["Trao đổi khí ở người",[
+ ["Oxygen khuếch tán từ phế nang vào máu.",true],
+ ["Carbon dioxide khuếch tán từ máu vào phế nang.",true],
+ ["Phế nang có thành mỏng và được bao quanh bởi mao mạch.",true],
+ ["Trao đổi khí ở phổi không phụ thuộc chênh lệch phân áp.",false]
+ ]]
+
+ ]
+};
+
+/* =========================
+   ĐIỀU HƯỚNG TRANG
+========================= */
+
+let current=8;
+let submitted=false;
+
+function showPage(id){
+ ["home","exam","result"].forEach(x=>{
+  document.getElementById(x).classList.toggle(
+   "hidden",x!==id
+  );
+ });
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function goHome(){
+ history.pushState(null,"",location.pathname);
+ showPage("home");
+}
+
+function openLesson(n){
+ current=n;
+
+ history.pushState(null,"","#bai-"+n);
+
+ submitted=false;
+
+ document.getElementById("examTitle").textContent=bank[n].title;
+
+ renderQuestions();
+ showPage("exam");
+}
+
+/* =========================
+   HIỂN THỊ CÂU HỎI
+========================= */
+
+function renderQuestions(){
+
+ const b=bank[current];
+ const area=document.getElementById("questions");
+ area.innerHTML="";
+
+ const heading=document.createElement("h2");
+ heading.className="section-title";
+ heading.textContent="PHẦN I – TRẮC NGHIỆM";
+ area.appendChild(heading);
+
+ b.mc.forEach((q,i)=>{
+
+  const div=document.createElement("div");
+  div.className="question";
+
+  div.innerHTML=`<h3>Câu ${i+1}. ${q[0]}</h3>`;
+
+  q[1].forEach((opt,j)=>{
+
+   div.innerHTML+=`
+    <label class="option">
+     <input type="radio" name="mc${i}" value="${j}">
+     <span>${String.fromCharCode(65+j)}. ${opt}</span>
+    </label>
+   `;
+
+  });
+
+  area.appendChild(div);
+
+ });
+
+ const heading2=document.createElement("h2");
+ heading2.className="section-title";
+ heading2.style.marginTop="30px";
+ heading2.textContent="PHẦN II – TRẮC NGHIỆM ĐÚNG / SAI";
+ area.appendChild(heading2);
+
+ b.tf.forEach((q,i)=>{
+
+  const div=document.createElement("div");
+  div.className="question";
+  div.innerHTML=`<h3>Câu ${i+1}. ${q[0]}</h3>`;
+
+  const grid=document.createElement("div");
+  grid.className="tf-grid";
+
+  q[1].forEach((s,j)=>{
+
+   grid.innerHTML+=`
+    <div class="tf-item">
+     <p><b>${String.fromCharCode(97+j)})</b> ${s[0]}</p>
+     <label>
+      <input type="radio" name="tf${i}_${j}" value="true">
+      Đúng
+     </label>
+     <label>
+      <input type="radio" name="tf${i}_${j}" value="false">
+      Sai
+     </label>
+    </div>
+   `;
+
+  });
+
+  div.appendChild(grid);
+  area.appendChild(div);
+
+ });
+
+ area.querySelectorAll("input").forEach(input=>{
+  input.addEventListener("change",updateProgress);
+ });
+
+ updateProgress();
+}
+
+/* =========================
+   THANH TIẾN ĐỘ
+========================= */
+
+function updateProgress(){
+
+ const total=26;
+ let done=0;
+
+ for(let i=0;i<10;i++){
+  if(document.querySelector(
+   `input[name="mc${i}"]:checked`
+  ))done++;
+ }
+
+ for(let i=0;i<4;i++){
+  for(let j=0;j<4;j++){
+   if(document.querySelector(
+    `input[name="tf${i}_${j}"]:checked`
+   ))done++;
+  }
+ }
+
+ document.getElementById("progress").style.width=
+  (done/total*100)+"%";
+}
+
+/* =========================
+   CHẤM ĐIỂM
+========================= */
+
+function submitExam(){
+
+ if(submitted)return;
+
+ const b=bank[current];
+
+ let mcCorrect=0;
+ let tfCorrect=0;
+ let mcAnswered=0;
+ let tfAnswered=0;
+ let review="";
+
+ b.mc.forEach((q,i)=>{
+
+  const chosen=document.querySelector(
+   `input[name="mc${i}"]:checked`
+  );
+
+  const val=chosen?Number(chosen.value):-1;
+
+  if(val!==-1)mcAnswered++;
+
+  const ok=val===q[2];
+
+  if(ok)mcCorrect++;
+
+  review+=`
+   <p>
+    <b>Câu ${i+1}:</b>
+    ${ok
+     ?"<span style='color:#8ff0a9'>Đúng</span>"
+     :"<span style='color:#ff9999'>Sai hoặc chưa chọn</span>"
+    }
+    <br>
+    Đáp án: ${String.fromCharCode(65+q[2])}
+   </p>
+  `;
+
+ });
+
+ let statementTotal=0;
+
+ b.tf.forEach((q,i)=>{
+
+  q[1].forEach((s,j)=>{
+
+   const chosen=document.querySelector(
+    `input[name="tf${i}_${j}"]:checked`
+   );
+
+   const val=chosen?chosen.value:null;
+
+   if(val!==null)tfAnswered++;
+
+   const ok=val===String(s[1]);
+
+   if(ok)tfCorrect++;
+
+   statementTotal++;
+
+   review+=`
+    <p>
+     <b>Đúng/Sai ${i+1}${String.fromCharCode(97+j)}:</b>
+     ${ok
+      ?"<span style='color:#8ff0a9'>Đúng</span>"
+      :"<span style='color:#ff9999'>Sai hoặc chưa chọn</span>"
+     }
+     – Đáp án: ${s[1]?"Đúng":"Sai"}
+    </p>
+   `;
+
+  });
+
+ });
+
+ const mcPoint=mcCorrect*0.5;
+ const tfPoint=tfCorrect*(5/statementTotal);
+
+ const score=Math.round(
+  (mcPoint+tfPoint)*100
+ )/100;
+
+ submitted=true;
+
+ document.getElementById("score").textContent=
+  score.toFixed(2);
+
+ document.getElementById("resultLesson").textContent=
+  b.title;
+
+ document.getElementById("statistics").innerHTML=`
+  Trắc nghiệm: ${mcCorrect}/10 câu đúng<br>
+  Đúng/Sai: ${tfCorrect}/16 ý đúng<br>
+  Số câu trắc nghiệm đã trả lời: ${mcAnswered}/10<br>
+  Số ý đúng/sai đã trả lời: ${tfAnswered}/16<br>
+  Điểm phần I: ${mcPoint.toFixed(2)}/5<br>
+  Điểm phần II: ${tfPoint.toFixed(2)}/5
+ `;
+
+ document.getElementById("review").innerHTML=review;
+
+ let comment="";
+
+ if(score>=9)
+  comment="🌟 Xuất sắc! Bạn nắm kiến thức rất tốt.";
+ else if(score>=8)
+  comment="🎉 Rất tốt! Hãy tiếp tục phát huy.";
+ else if(score>=6.5)
+  comment="👏 Khá tốt! Bạn nên ôn thêm một chút.";
+ else if(score>=5)
+  comment="💪 Đạt yêu cầu! Cố gắng hơn nhé.";
+ else
+  comment="🌱 Hãy xem lại kiến thức và thử sức lần nữa nhé!";
+
+ document.getElementById("comment").textContent=comment;
+
+ showPage("result");
+}
+
+/* =========================
+   LÀM LẠI BÀI
+========================= */
+
+function retry(){
+ openLesson(current);
+}
+
+/* =========================
+   NÚT BACK
+========================= */
+
+window.addEventListener("popstate",()=>{
+ const match=location.hash.match(/bai-(8|9)/);
+
+ if(match){
+  current=Number(match[1]);
+  submitted=false;
+  document.getElementById("examTitle").textContent=bank[current].title;
+  renderQuestions();
+  showPage("exam");
+ }else{
+  showPage("home");
+ }
+});
+
+</script>
+
+</body>
+</html>
